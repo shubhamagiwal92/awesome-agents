@@ -1,0 +1,3 @@
+# Everything needs owner review: hooks, scripts, .mcp.json and workflows can
+# run code, and prompts control what agents do.
+* @shubhamagiwal92

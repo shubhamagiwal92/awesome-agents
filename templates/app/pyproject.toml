@@ -1,0 +1,16 @@
+[project]
+name = "__NAME__"
+version = "0.1.0"
+description = "Standalone version of the __NAME__ agent"
+requires-python = ">=3.13"
+dependencies = ["claude-agent-sdk==0.2.205"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
