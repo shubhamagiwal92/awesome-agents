@@ -1,0 +1,9 @@
+# Apps build from the repo root, so allow only what an image needs.
+*
+!apps/
+!plugins/
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/tests
