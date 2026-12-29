@@ -1,0 +1,21 @@
+README.md
+  s_25433e790bdf9d::t_8f6313ba8f1317 35,41,44-45
+plugins/book-to-action-guide/README.md
+  s_25433e790bdf9d::t_a46cad0ab02012 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cbf31a4297e6435b30576abd37fa98176089213292fdb2cf490a224767ce9c1f",
+  "prompts": {},
+  "sessions": {
+    "s_25433e790bdf9d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "044414bc-dcbf-4c81-85d0-42162b1f1c1e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Shubham Agiwal <shubhamagiwal92@gmail.com>"
+    }
+  }
+}
