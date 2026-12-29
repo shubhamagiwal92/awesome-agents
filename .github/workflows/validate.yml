@@ -40,6 +40,10 @@ jobs:
         run: ./scripts/validate.sh
       - name: Test the scripts
         run: python3 -m unittest discover -s scripts/tests
+      - name: Test the npx package
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npx --yes --package "$RUNNER_TEMP"/awesome-agents-*.tgz awesome-agents list
       - name: Test apps
         run: |
           for dir in apps/*/; do

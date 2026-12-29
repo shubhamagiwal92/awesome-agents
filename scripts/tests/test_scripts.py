@@ -1,6 +1,7 @@
 """Run the real scripts against a temporary copy of the repo."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,10 +19,11 @@ class ScriptsTest(unittest.TestCase):
         self.repo = Path(temp.name).resolve() / "repo"
         self.project = Path(temp.name).resolve() / "project"
         self.project.mkdir()
-        for name in ("scripts", "templates"):
+        for name in ("scripts", "templates", "bin"):
             shutil.copytree(ROOT / name, self.repo / name, ignore=shutil.ignore_patterns("__pycache__"))
         for name in ("plugins", "apps", ".claude-plugin"):
             (self.repo / name).mkdir()
+        shutil.copy(ROOT / "package.json", self.repo)
         self.catalog = self.repo / ".claude-plugin" / "marketplace.json"
         self.catalog.write_text('{"name": "test", "plugins": []}')
         subprocess.run(["git", "init", "-q"], cwd=self.repo, check=True)
@@ -42,8 +44,13 @@ class ScriptsTest(unittest.TestCase):
     def connect(self, **server):
         (self.plugin / ".mcp.json").write_text(json.dumps({"mcpServers": {"demo": server}}))
 
-    def install(self, *args, answers=""):
-        return self.run_script("install.py", "demo", "--dir", self.project, *args, answers=answers)
+    def cli(self, *args, home=None):
+        env = {**os.environ, "HOME": str(home or self.project)}
+        return subprocess.run(["node", str(self.repo / "bin" / "cli.js"), *map(str, args)],
+                              cwd=self.project, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+
+    def install(self, *args):
+        return self.cli("install", "demo", *args)
 
     def assert_invalid(self, message):
         result = self.run_script("validate.py")
@@ -99,12 +106,46 @@ class ScriptsTest(unittest.TestCase):
         self.catalog.write_text('{"name": "test", "plugins": []}')
         self.assert_invalid("not in the catalog")
 
-    def test_install_asks_first(self):
+    def test_install_needs_approval(self):
         self.create()
-        self.assertNotEqual(self.install("--target", "cursor", answers="n\n").returncode, 0)
+        self.assertNotEqual(self.install("--target", "cursor").returncode, 0)
         self.assertEqual(list(self.project.iterdir()), [])
-        self.assertEqual(self.install("--target", "cursor", answers="y\n").returncode, 0)
-        self.assertTrue((self.project / ".cursor/skills/demo/SKILL.md").is_file())
+
+    def test_install_targets(self):
+        self.create()
+        for target, folder in (("claude", ".claude"), ("cursor", ".cursor"), ("copilot", ".github")):
+            result = self.install("--target", target, "--yes")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((self.project / folder / "skills/demo/SKILL.md").is_file())
+        self.assertIn("up to date", self.install("--target", "claude", "--yes").stdout)
+
+    def test_global_install_uses_the_home_folder(self):
+        self.create()
+        home = self.project.parent / "home"
+        home.mkdir()
+        for target, folder in (("claude", ".claude"), ("cursor", ".cursor"), ("copilot", ".copilot")):
+            result = self.cli("install", "demo", "--target", target, "--global", "--yes", home=home)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((home / folder / "skills/demo/SKILL.md").is_file())
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_install_rejects_bad_arguments(self):
+        self.create()
+        for args in (("../demo", "--target", "claude"), ("missing", "--target", "claude"),
+                     ("demo", "--target", "constructor"), ("demo",),
+                     ("demo", "--target", "claude", "--global", "--dir", ".")):
+            self.assertNotEqual(self.cli("install", *args, "--yes").returncode, 0, args)
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_list(self):
+        self.create()
+        self.assertIn("demo (both)", self.cli("list").stdout)
+
+    def test_npm_package_has_no_dependencies_or_install_scripts(self):
+        package = json.loads((ROOT / "package.json").read_text())
+        for field in ("dependencies", "optionalDependencies", "peerDependencies", "devDependencies", "scripts"):
+            self.assertNotIn(field, package)
+        self.assertTrue(package["private"])
 
     def test_install_does_not_overwrite_without_force(self):
         self.create()
@@ -136,6 +177,22 @@ class ScriptsTest(unittest.TestCase):
         (self.project / ".cursor").symlink_to(outside)
         self.assertNotEqual(self.install("--target", "cursor", "--yes").returncode, 0)
         self.assertEqual(list(outside.iterdir()), [])
+
+    def test_install_does_not_follow_a_linked_file(self):
+        self.create()
+        victim = self.project / "victim"
+        victim.write_text("keep")
+        skill = self.project / ".cursor/skills/demo/SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.symlink_to(victim)
+        self.assertNotEqual(self.install("--target", "cursor", "--yes", "--force").returncode, 0)
+        self.assertEqual(victim.read_text(), "keep")
+
+    def test_unsafe_server_names_are_rejected(self):
+        self.create()
+        (self.plugin / ".mcp.json").write_text('{"mcpServers": {"__proto__": {"command": "x"}}}')
+        self.assertNotEqual(self.install("--target", "cursor", "--yes", "--with-mcp").returncode, 0)
+        self.assertEqual(list(self.project.iterdir()), [])
 
 
 if __name__ == "__main__":
