@@ -32,14 +32,16 @@ This works for Claude Code, Cursor and GitHub Copilot. You need [Node.js](https:
 See what's available:
 
 ```bash
-npx github:shubhamagiwal92/awesome-agents list
+npx --allow-git=root github:shubhamagiwal92/awesome-agents list
 ```
 
 Install for every project on your computer:
 
 ```bash
-npx github:shubhamagiwal92/awesome-agents install <name> --target claude --global
+npx --allow-git=root github:shubhamagiwal92/awesome-agents install <name> --target claude --global
 ```
+
+`--allow-git=root` lets npm run this one package from GitHub. npm 12 and later block that by default, and the flag doesn't change your settings.
 
 Use `--target cursor` or `--target copilot` for those tools. Without `--global`, it installs into the current folder.
 

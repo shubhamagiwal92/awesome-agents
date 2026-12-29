@@ -30,7 +30,7 @@ In Claude Code:
 Or with npx, for every project on your computer (Node.js 20 or later):
 
 ```bash
-npx github:shubhamagiwal92/awesome-agents install book-to-action-guide --target claude --global
+npx --allow-git=root github:shubhamagiwal92/awesome-agents install book-to-action-guide --target claude --global
 ```
 
 Use `--target cursor` or `--target copilot` for those tools. Leave out `--global` to install into the current folder only. See the [main README](../../README.md#install-with-npx) for updating and removing it.
