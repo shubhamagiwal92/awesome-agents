@@ -1,0 +1,9 @@
+{
+  "name": "book-to-action-guide",
+  "version": "0.1.0",
+  "description": "Use when someone shares a book and wants it explained chapter by chapter for their own situation and goals, with detailed concepts, examples, and one action per chapter.",
+  "author": {
+    "name": "shubhamagiwal92"
+  },
+  "license": "Apache-2.0"
+}

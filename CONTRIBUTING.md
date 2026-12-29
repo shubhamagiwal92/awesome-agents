@@ -1,6 +1,6 @@
 # Contributing
 
-You need Python 3.10 or later. Apps also need [uv](https://docs.astral.sh/uv/) and Python 3.13. Install [gitleaks](https://github.com/gitleaks/gitleaks) to scan for secrets locally.
+You need Python 3.10 or later and Node.js 20 or later. Apps also need [uv](https://docs.astral.sh/uv/) and Python 3.13. Install [gitleaks](https://github.com/gitleaks/gitleaks) to scan for secrets locally.
 
 ## Add an agent
 
@@ -21,7 +21,8 @@ You need Python 3.10 or later. Apps also need [uv](https://docs.astral.sh/uv/) a
    - `agents/<name>.md` holds the Claude Code tool list. Keep it as short as possible.
    - `README.md` says what the agent reads, what it can change and where data goes.
 
-4. Check your work, then open a pull request:
+4. Add the agent to the table in the main `README.md`.
+5. Check your work, then open a pull request:
 
    ```bash
    ./scripts/validate.sh
@@ -43,6 +44,7 @@ Put MCP servers in `plugins/<name>/.mcp.json`, never in `plugin.json`:
 
 ## Conventions
 
+- Keep `package.json` free of dependencies and install scripts, so `npx` runs only code from this repo. Don't publish it to npm: that name belongs to someone else.
 - Don't link to files outside the plugin folder. Plugins are installed on their own.
 - Raise `version` in `plugin.json` whenever you change a plugin, so users get the update.
 - Changing an app's dependencies? Run `uv lock` in its folder and commit `uv.lock`.

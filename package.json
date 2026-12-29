@@ -1,0 +1,23 @@
+{
+  "name": "awesome-agents",
+  "version": "0.1.0",
+  "description": "Install awesome-agents skills into Claude Code, Cursor or GitHub Copilot",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubhamagiwal92/awesome-agents.git"
+  },
+  "type": "module",
+  "bin": {
+    "awesome-agents": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "plugins",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

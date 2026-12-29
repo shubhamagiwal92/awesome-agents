@@ -4,5 +4,12 @@
   "owner": {
     "name": "shubhamagiwal92"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "book-to-action-guide",
+      "source": "./plugins/book-to-action-guide",
+      "description": "Use when someone shares a book and wants it explained chapter by chapter for their own situation and goals, with detailed concepts, examples, and one action per chapter.",
+      "category": "personal"
+    }
+  ]
 }
