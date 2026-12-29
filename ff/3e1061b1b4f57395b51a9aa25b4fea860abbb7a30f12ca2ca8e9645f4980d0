@@ -1,0 +1,42 @@
+bin/cli.js
+  s_25433e790bdf9d::t_a554a3b3f28fe2 1-245
+plugins/book-to-action-guide/.claude-plugin/plugin.json
+  s_25433e790bdf9d::t_a554a3b3f28fe2 1-9
+plugins/book-to-action-guide/agents/book-to-action-guide.md
+  s_25433e790bdf9d::t_a554a3b3f28fe2 1-11
+CONTRIBUTING.md
+  s_25433e790bdf9d::t_a554a3b3f28fe2 3,24-25,47
+plugins/book-to-action-guide/README.md
+  s_25433e790bdf9d::t_a554a3b3f28fe2 1-56
+scripts/install.sh
+  s_25433e790bdf9d::t_a554a3b3f28fe2 2,4
+scripts/tests/test_scripts.py
+  s_25433e790bdf9d::t_a554a3b3f28fe2 4,22,26,47-53,109-132,134-137,139-148,181-195
+  s_25433e790bdf9d::t_09dffd9924b57c 196
+.github/workflows/validate.yml
+  s_25433e790bdf9d::t_a554a3b3f28fe2 43-46
+.claude-plugin/marketplace.json
+  s_25433e790bdf9d::t_a554a3b3f28fe2 7-14
+package.json
+  s_25433e790bdf9d::t_a554a3b3f28fe2 1-23
+plugins/book-to-action-guide/skills/book-to-action-guide/SKILL.md
+  s_25433e790bdf9d::t_a554a3b3f28fe2 1-51
+README.md
+  s_25433e790bdf9d::t_a554a3b3f28fe2 9-11,26,28-32,35,38-60,81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ff3e1061b1b4f57395b51a9aa25b4fea860abbb7a30f12ca2ca8e9645f4980d0",
+  "prompts": {},
+  "sessions": {
+    "s_25433e790bdf9d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "044414bc-dcbf-4c81-85d0-42162b1f1c1e",
+        "model": "unknown"
+      },
+      "human_author": "Shubham Agiwal <shubhamagiwal92@gmail.com>"
+    }
+  }
+}
